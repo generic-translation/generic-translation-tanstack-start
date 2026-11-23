@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: false
+  "@tanstack/react-router": false
+  "@tanstack/react-start": false
+
+overrides:
+  "@loqua/core": "link:../core"
+  "@loqua/react": "link:../react"

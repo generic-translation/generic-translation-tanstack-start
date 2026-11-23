@@ -1,0 +1,6 @@
+{
+  "defaultLocale": "en",
+  "locales": ["es", "fr", "ar"],
+  "src": ["src/**/*.{ts,tsx}"],
+  "output": "public/_loqua/[locale].json"
+}

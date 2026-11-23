@@ -1,0 +1,4 @@
+{
+  "cf2bda0539e02940aa659b2e1614ad15": "Bienvenue sur Loqua",
+  "b8dc8359476d7145b52efdc5921d428f": "Bonjour <0>{user}</0>, vous avez {n, plural, one {un nouveau message} other {{v0, number} nouveaux messages}}."
+}
