@@ -10,12 +10,12 @@ import {
   createRouter,
 } from "@tanstack/react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hashSourceSync } from "@loqua/core";
-import { LocalizedLink, LoquaProvider, T, createLocaleRewrite, useLocale, useSetLocale, type LoquaLoaderData } from "../src/index";
+import { hashSourceSync } from "@generic-translation/core";
+import { LocalizedLink, GenericTranslationProvider, T, createLocaleRewrite, useLocale, useSetLocale, type GenericTranslationLoaderData } from "../src/index";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
-const maps: Record<string, LoquaLoaderData> = {
+const maps: Record<string, GenericTranslationLoaderData> = {
   en: { locale: "en", translations: {}, defaultLocale: "en", locales: ["en", "fr"] },
   fr: { locale: "fr", translations: { [hashSourceSync({ source: "Welcome" })]: "Bienvenue" }, defaultLocale: "en", locales: ["en", "fr"] },
 };
@@ -28,7 +28,7 @@ function setup(opts: { initial: string; prefix?: "as-needed" | "never"; onSet?: 
     component: function Root() {
       const data = root.useLoaderData();
       return (
-        <LoquaProvider
+        <GenericTranslationProvider
           loaderData={data}
           localePrefix={opts.prefix ?? "never"}
           onSetLocale={(l) => {
@@ -37,7 +37,7 @@ function setup(opts: { initial: string; prefix?: "as-needed" | "never"; onSet?: 
           }}
         >
           <Shell />
-        </LoquaProvider>
+        </GenericTranslationProvider>
       );
     },
   });
@@ -112,9 +112,9 @@ describe("setLocale with a TanStack router", () => {
     const { router } = setup({ initial: "/about" });
     const root = await mount(router);
     // setup() always passes onSetLocale; use a fresh provider-less check of the default path:
-    document.cookie = "loqua-locale=; Max-Age=0; Path=/";
+    document.cookie = "generic-translation-locale=; Max-Age=0; Path=/";
     act(() => root.unmount());
-    expect(document.cookie).not.toContain("loqua-locale=fr");
+    expect(document.cookie).not.toContain("generic-translation-locale=fr");
   });
 });
 

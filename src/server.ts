@@ -1,4 +1,4 @@
-import { Loqua, getLocaleDirection, requiresTranslation } from "@loqua/core";
+import { GenericTranslation, getLocaleDirection, requiresTranslation } from "@generic-translation/core";
 import {
   allLocales,
   resolveLocaleDetailed,
@@ -20,15 +20,15 @@ export type { LocaleConfig, RequestLike, LocalePrefix, LocaleCookieOptions } fro
 
 export type TranslationMap = Record<string, string>;
 
-/** Server-side configuration shared by `loadLoqua` and the server-function helpers. */
-export interface LoquaServerConfig extends LocaleConfig {
-  /** Directory holding `{locale}.json` maps. Relative paths resolve against `process.cwd()`. Default `public/_loqua`. */
+/** Server-side configuration shared by `loadGenericTranslation` and the server-function helpers. */
+export interface GenericTranslationServerConfig extends LocaleConfig {
+  /** Directory holding `{locale}.json` maps. Relative paths resolve against `process.cwd()`. Default `public/_generic-translation`. */
   translationsDir?: string;
   /** Custom loader; consulted before the disk and the CDN. Return `undefined` to fall through. */
   loadTranslations?: (locale: string) => Promise<TranslationMap | undefined> | TranslationMap | undefined;
-  /** Loqua project id: with no map on disk, `{locale}.json` is fetched from the Loqua CDN. */
+  /** Generic Translation project id: with no map on disk, `{locale}.json` is fetched from the Generic Translation CDN. */
   projectId?: string;
-  /** Loqua API origin (CDN host). */
+  /** Generic Translation API origin (CDN host). */
   baseUrl?: string;
   /** Custom `fetch` for the CDN request. */
   fetch?: typeof fetch;
@@ -36,7 +36,7 @@ export interface LoquaServerConfig extends LocaleConfig {
   cacheTtlMs?: number;
 }
 
-export interface LoadLoquaOptions extends LoquaServerConfig {
+export interface LoadGenericTranslationOptions extends GenericTranslationServerConfig {
   /** The incoming request (e.g. `getRequest()` inside a server function). */
   request?: RequestLike;
   /**
@@ -48,8 +48,8 @@ export interface LoadLoquaOptions extends LoquaServerConfig {
   locale?: string;
 }
 
-/** What the root loader returns and `<LoquaProvider loaderData={…}>` consumes. Plain JSON. */
-export interface LoquaData {
+/** What the root loader returns and `<GenericTranslationProvider loaderData={…}>` consumes. Plain JSON. */
+export interface GenericTranslationData {
   locale: string;
   defaultLocale: string;
   locales: string[];
@@ -63,10 +63,10 @@ const warned = new Set<string>();
 function warnOnce(message: string): void {
   if (warned.has(message)) return;
   warned.add(message);
-  console.warn(`[loqua] ${message}`);
+  console.warn(`[generic-translation] ${message}`);
 }
 
-/** Forget cached translation maps (tests, or after rewriting `public/_loqua` at runtime). */
+/** Forget cached translation maps (tests, or after rewriting `public/_generic-translation` at runtime). */
 export function clearTranslationCache(): void {
   cache.clear();
 }
@@ -92,12 +92,12 @@ export async function loadTranslationsFromDisk(dir: string, locale: string): Pro
 }
 
 /**
- * Translation map for one locale: custom loader, then `translationsDir`, then the Loqua CDN
+ * Translation map for one locale: custom loader, then `translationsDir`, then the Generic Translation CDN
  * (when `projectId` is set). Cached briefly, never throws, `{}` when nothing is found.
  */
-export async function loadTranslationMap(locale: string, config: LoquaServerConfig): Promise<TranslationMap> {
+export async function loadTranslationMap(locale: string, config: GenericTranslationServerConfig): Promise<TranslationMap> {
   const ttl = config.cacheTtlMs ?? 60_000;
-  const dir = config.translationsDir ?? "public/_loqua";
+  const dir = config.translationsDir ?? "public/_generic-translation";
   const key = `${config.projectId ?? ""}|${dir}|${config.baseUrl ?? ""}|${locale}`;
   const hit = cache.get(key);
   if (ttl > 0 && hit && Date.now() - hit.at < ttl && !config.loadTranslations) return hit.map;
@@ -114,7 +114,7 @@ export async function loadTranslationMap(locale: string, config: LoquaServerConf
   if (!map) map = await loadTranslationsFromDisk(dir, locale);
   if (!map && config.projectId) {
     try {
-      const client = new Loqua({ projectId: config.projectId, baseUrl: config.baseUrl, fetch: config.fetch });
+      const client = new GenericTranslation({ projectId: config.projectId, baseUrl: config.baseUrl, fetch: config.fetch });
       const fetched = await client.fetchCdn(locale);
       if (isMap(fetched)) map = fetched;
     } catch (error) {
@@ -136,10 +136,10 @@ function needsTranslation(defaultLocale: string, locale: string): boolean {
 
 /**
  * Resolve the request's locale and load its translations. Call it from a server function used by
- * the root route's `loader` / `beforeLoad`, and hand the result to `<LoquaProvider loaderData>`.
+ * the root route's `loader` / `beforeLoad`, and hand the result to `<GenericTranslationProvider loaderData>`.
  */
-export async function loadLoqua(options: LoadLoquaOptions): Promise<LoquaData> {
-  const config: LoquaServerConfig = options;
+export async function loadGenericTranslation(options: LoadGenericTranslationOptions): Promise<GenericTranslationData> {
+  const config: GenericTranslationServerConfig = options;
   const supported = allLocales(config);
   const request = options.request ?? options.context?.request;
 
@@ -148,7 +148,7 @@ export async function loadLoqua(options: LoadLoquaOptions): Promise<LoquaData> {
   if (locale !== undefined) {
     // Validate forced locales the same way detection does.
     const probe = resolveLocaleDetailed(
-      { url: "http://localhost/", headers: { get: (name) => (name === "cookie" ? `${config.cookieName ?? "loqua-locale"}=${encodeURIComponent(locale!)}` : null) } },
+      { url: "http://localhost/", headers: { get: (name) => (name === "cookie" ? `${config.cookieName ?? "generic-translation-locale"}=${encodeURIComponent(locale!)}` : null) } },
       config,
     );
     locale = probe.source === "cookie" ? probe.locale : config.defaultLocale;
@@ -171,13 +171,13 @@ export async function loadLoqua(options: LoadLoquaOptions): Promise<LoquaData> {
 }
 
 /**
- * Bind a configuration once: `const loqua = createLoqua({ locales, defaultLocale })` then
- * `loqua.load({ request })`, `loqua.resolveLocale(request)`.
+ * Bind a configuration once: `const genericTranslation = createGenericTranslation({ locales, defaultLocale })` then
+ * `genericTranslation.load({ request })`, `genericTranslation.resolveLocale(request)`.
  */
-export function createLoqua(config: LoquaServerConfig) {
+export function createGenericTranslation(config: GenericTranslationServerConfig) {
   return {
     config,
-    load: (options: Omit<LoadLoquaOptions, keyof LoquaServerConfig> = {}) => loadLoqua({ ...config, ...options }),
+    load: (options: Omit<LoadGenericTranslationOptions, keyof GenericTranslationServerConfig> = {}) => loadGenericTranslation({ ...config, ...options }),
     resolveLocale: (request: RequestLike) => resolveLocaleDetailed(request, config).locale,
   };
 }

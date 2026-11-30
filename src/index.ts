@@ -1,5 +1,5 @@
-// Everything from @loqua/react (same names; the CLI treats this package like @loqua/react),
-// except LoquaProvider, which is replaced by the server-driven one below.
+// Everything from @generic-translation/react (same names; the CLI treats this package like @generic-translation/react),
+// except GenericTranslationProvider, which is replaced by the server-driven one below.
 export {
   T,
   Var,
@@ -10,23 +10,23 @@ export {
   Plural,
   Branch,
   LocaleSelector,
-  useLoqua,
+  useGenericTranslation,
   useDictionary,
   useLocale,
   useSetLocale,
   useLocales,
   useLocaleProperties,
   useLocaleDirection,
-  useLoquaContext,
-  LoquaContext,
+  useGenericTranslationContext,
+  GenericTranslationContext,
   serializeChildren,
   localizePath,
-} from "@loqua/react";
+} from "@generic-translation/react";
 export type {
   TProps,
   LocaleSelectorProps,
   TranslationMap,
-  LoquaContextValue,
+  GenericTranslationContextValue,
   VarProps,
   NumProps,
   CurrencyProps,
@@ -40,10 +40,10 @@ export type {
   TranslateFunction,
   MessageValues,
   LocaleProperties,
-} from "@loqua/react";
+} from "@generic-translation/react";
 
-export { LoquaProvider, LocalizedLink } from "./provider";
-export type { LoquaProviderProps, LoquaLoaderData } from "./provider";
+export { GenericTranslationProvider, LocalizedLink } from "./provider";
+export type { GenericTranslationProviderProps, GenericTranslationLoaderData } from "./provider";
 
 export {
   LOCALE_COOKIE,

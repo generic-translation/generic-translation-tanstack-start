@@ -12,8 +12,8 @@ export default defineConfig({
     "react",
     "react-dom",
     /^@tanstack\//,
-    "@loqua/core",
-    /^@loqua\/react(\/.*)?$/,
+    "@generic-translation/core",
+    /^@generic-translation\/react(\/.*)?$/,
     /^node:/,
   ],
 });

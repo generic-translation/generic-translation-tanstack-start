@@ -16,11 +16,11 @@ jobs:
           path: packages/tanstack-start
       - uses: actions/checkout@v4
         with:
-          repository: JacobFV/loqua-core
+          repository: generic-translation/generic-translation-core
           path: packages/core
       - uses: actions/checkout@v4
         with:
-          repository: JacobFV/loqua-react
+          repository: generic-translation/generic-translation-react
           path: packages/react
       - uses: pnpm/action-setup@v4
         with:
@@ -28,10 +28,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - name: Build @loqua/core
+      - name: Build @generic-translation/core
         working-directory: packages/core
         run: pnpm install && pnpm build
-      - name: Build @loqua/react
+      - name: Build @generic-translation/react
         working-directory: packages/react
         run: pnpm install && pnpm build
       - name: Install, build, test

@@ -5,20 +5,20 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  '@loqua/core': link:../../../core
-  '@loqua/react': link:../../../react
+  '@generic-translation/core': link:../../../core
+  '@generic-translation/react': link:../../../react
 
 importers:
 
   .:
     dependencies:
-      '@loqua/core':
+      '@generic-translation/core':
         specifier: link:../../../core
         version: link:../../../core
-      '@loqua/react':
+      '@generic-translation/react':
         specifier: link:../../../react
         version: link:../../../react
-      '@loqua/tanstack-start':
+      '@generic-translation/tanstack-start':
         specifier: link:../..
         version: link:../..
       '@tanstack/react-router':

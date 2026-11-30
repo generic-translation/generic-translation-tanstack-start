@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { LocaleSelector, Num, Plural, T, Var } from "@loqua/tanstack-start";
+import { LocaleSelector, Num, Plural, T, Var } from "@generic-translation/tanstack-start";
 
 export const Route = createFileRoute("/")({ component: Home });
 
@@ -9,7 +9,7 @@ function Home() {
     <main>
       <LocaleSelector />
       <h1>
-        <T>Welcome to Loqua</T>
+        <T>Welcome to Generic Translation</T>
       </h1>
       <p>
         <T>

@@ -3,8 +3,8 @@ import { act, type ReactNode } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { hashSourceSync, serializeJsx } from "@loqua/core";
-import { LoquaProvider, Num, Plural, T, Var, serializeChildren, useLocale, useLoqua } from "../src/index";
+import { hashSourceSync, serializeJsx } from "@generic-translation/core";
+import { GenericTranslationProvider, Num, Plural, T, Var, serializeChildren, useLocale, useGenericTranslation } from "../src/index";
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -22,7 +22,7 @@ const source = serializeChildren(kids)!;
 const frMessage = "Bonjour <0>{user}</0>, vous avez {n, plural, one {un message} other {{v0, number} messages}}.";
 
 function App(): ReactNode {
-  const t = useLoqua();
+  const t = useGenericTranslation();
   return (
     <main>
       <span data-locale>{useLocale()}</span>
@@ -59,9 +59,9 @@ describe("SSR and hydration", () => {
 
   it("renders translated markup on the server (no router needed)", () => {
     const html = renderToString(
-      <LoquaProvider loaderData={data}>
+      <GenericTranslationProvider loaderData={data}>
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(html).toContain("Bonjour");
     expect(html).toContain("<b>Ann</b>");
@@ -73,9 +73,9 @@ describe("SSR and hydration", () => {
   it("hydrates the server markup without mismatch warnings or a locale flip", async () => {
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
     const element = (
-      <LoquaProvider loaderData={data}>
+      <GenericTranslationProvider loaderData={data}>
         <App />
-      </LoquaProvider>
+      </GenericTranslationProvider>
     );
     const html = renderToString(element);
     const container = document.createElement("div");
@@ -96,9 +96,9 @@ describe("SSR and hydration", () => {
 
   it("source locale renders the source text", () => {
     const html = renderToString(
-      <LoquaProvider loaderData={{ locale: "en", translations: {}, defaultLocale: "en", locales: ["en", "fr"] }}>
+      <GenericTranslationProvider loaderData={{ locale: "en", translations: {}, defaultLocale: "en", locales: ["en", "fr"] }}>
         <App />
-      </LoquaProvider>,
+      </GenericTranslationProvider>,
     );
     expect(html).toContain("Hello <b>Ann</b>");
     expect(html).toContain("3 messages");

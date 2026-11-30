@@ -1,7 +1,7 @@
-import { determineLocale, getLocaleDirection, standardizeLocale, parseAcceptLanguage } from "@loqua/core";
+import { determineLocale, getLocaleDirection, standardizeLocale, parseAcceptLanguage } from "@generic-translation/core";
 
-/** Name of the cookie that remembers the visitor's locale (shared with `@loqua/react`). */
-export const LOCALE_COOKIE = "loqua-locale";
+/** Name of the cookie that remembers the visitor's locale (shared with `@generic-translation/react`). */
+export const LOCALE_COOKIE = "generic-translation-locale";
 
 export type LocalePrefix = "never" | "as-needed" | "always";
 
@@ -17,7 +17,7 @@ export interface LocaleConfig {
    * - `"always"`: every URL is prefixed, `/en/about`, `/fr/about`.
    */
   localePrefix?: LocalePrefix;
-  /** Cookie name. Default `"loqua-locale"`. */
+  /** Cookie name. Default `"generic-translation-locale"`. */
   cookieName?: string;
 }
 
@@ -150,7 +150,7 @@ export function resolveLocaleDetailed(request: RequestLike, config: LocaleConfig
 
 /**
  * Decide the locale of a request: URL prefix (when `localePrefix` is not `"never"`), then the
- * `loqua-locale` cookie, then `Accept-Language`, then `defaultLocale`. Always returns one of
+ * `generic-translation-locale` cookie, then `Accept-Language`, then `defaultLocale`. Always returns one of
  * the configured locales.
  */
 export function resolveLocale(request: RequestLike, config: LocaleConfig): string {

@@ -23,24 +23,24 @@ describe("resolveLocale", () => {
     expect(resolveLocale(req("/", { "accept-language": "ja, ko" }), config)).toBe("en");
   });
   it("prefers the cookie over Accept-Language", () => {
-    const r = resolveLocaleDetailed(req("/", { cookie: "a=1; loqua-locale=es; b=2", "accept-language": "fr" }), config);
+    const r = resolveLocaleDetailed(req("/", { cookie: "a=1; generic-translation-locale=es; b=2", "accept-language": "fr" }), config);
     expect(r).toMatchObject({ locale: "es", source: "cookie" });
   });
   it("ignores an unsupported cookie value", () => {
-    expect(resolveLocale(req("/", { cookie: "loqua-locale=xx", "accept-language": "fr" }), config)).toBe("fr");
+    expect(resolveLocale(req("/", { cookie: "generic-translation-locale=xx", "accept-language": "fr" }), config)).toBe("fr");
   });
   it("honours a custom cookie name", () => {
     expect(resolveLocale(req("/", { cookie: "lang=es" }), { ...config, cookieName: "lang" })).toBe("es");
   });
   it("ignores URL prefixes unless a prefix mode is on", () => {
     expect(resolveLocale(req("/fr/about"), config)).toBe("en");
-    const r = resolveLocaleDetailed(req("/fr/about", { cookie: "loqua-locale=es" }), { ...config, localePrefix: "as-needed" });
+    const r = resolveLocaleDetailed(req("/fr/about", { cookie: "generic-translation-locale=es" }), { ...config, localePrefix: "as-needed" });
     expect(r).toMatchObject({ locale: "fr", source: "url", pathname: "/about" });
   });
   it("as-needed: unprefixed URL means the default locale unless a cookie says otherwise", () => {
     const c = { ...config, localePrefix: "as-needed" as const };
     expect(resolveLocale(req("/about", { "accept-language": "fr" }), c)).toBe("en");
-    expect(resolveLocale(req("/about", { cookie: "loqua-locale=es" }), c)).toBe("es");
+    expect(resolveLocale(req("/about", { cookie: "generic-translation-locale=es" }), c)).toBe("es");
   });
   it("always: unprefixed URL negotiates", () => {
     expect(resolveLocale(req("/about", { "accept-language": "fr" }), { ...config, localePrefix: "always" })).toBe("fr");
@@ -58,11 +58,11 @@ describe("cookies", () => {
   });
   it("serializes a Set-Cookie value", () => {
     const value = serializeLocaleCookie("pt-BR");
-    expect(value).toBe("loqua-locale=pt-BR; Path=/; Max-Age=31536000; SameSite=Lax");
+    expect(value).toBe("generic-translation-locale=pt-BR; Path=/; Max-Age=31536000; SameSite=Lax");
     expect(serializeLocaleCookie("fr", { secure: true, domain: "x.dev", maxAge: 5, name: "l" })).toBe(
       "l=fr; Path=/; Max-Age=5; Domain=x.dev; SameSite=Lax; Secure",
     );
-    expect(parseCookieHeader(value.split(";")[0])).toEqual({ "loqua-locale": "pt-BR" });
+    expect(parseCookieHeader(value.split(";")[0])).toEqual({ "generic-translation-locale": "pt-BR" });
   });
 });
 

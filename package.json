@@ -1,15 +1,15 @@
 {
-  "name": "@loqua/tanstack-start",
+  "name": "@generic-translation/tanstack-start",
   "version": "0.1.0",
-  "description": "Loqua for TanStack Start: server-side locale resolution, SSR-safe translations, locale cookie and locale-prefixed routing.",
+  "description": "Generic Translation for TanStack Start: server-side locale resolution, SSR-safe translations, locale cookie and locale-prefixed routing.",
   "license": "MIT",
-  "homepage": "https://github.com/JacobFV/loqua-tanstack-start#readme",
+  "homepage": "https://github.com/generic-translation/generic-translation-tanstack-start#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JacobFV/loqua-tanstack-start.git"
+    "url": "git+https://github.com/generic-translation/generic-translation-tanstack-start.git"
   },
   "bugs": {
-    "url": "https://github.com/JacobFV/loqua-tanstack-start/issues"
+    "url": "https://github.com/generic-translation/generic-translation-tanstack-start/issues"
   },
   "publishConfig": {
     "access": "public"
@@ -57,8 +57,8 @@
     "prepublishOnly": "pnpm build && pnpm test"
   },
   "dependencies": {
-    "@loqua/core": "^0.1.0",
-    "@loqua/react": "^0.1.0"
+    "@generic-translation/core": "^0.1.0",
+    "@generic-translation/react": "^0.1.0"
   },
   "peerDependencies": {
     "@tanstack/react-router": ">=1.130.0",
@@ -91,6 +91,6 @@
     "tanstack-start",
     "tanstack-router",
     "react",
-    "loqua"
+    "generic-translation"
   ]
 }
